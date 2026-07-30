@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#17120f" />
+  <title>La misión de las velas</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root{--ink:#211914;--cream:#f5efe5;--paper:#fffaf2;--gold:#d9a441;--terracotta:#b85d3a;--muted:#76695e}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .hero{min-height:58vh;position:relative;display:flex;align-items:flex-end;padding:28px 20px 30px;background:linear-gradient(180deg,rgba(15,10,8,.05),rgba(15,10,8,.82)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=88') center/cover}
+    .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,rgba(255,196,92,.28),transparent 28%)}
+    .hero-inner{position:relative;z-index:1;color:white;max-width:620px}
+    .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#ffd98e}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:42px;line-height:.96;margin:10px 0 12px}.hero p{font-size:17px;line-height:1.4;margin:0;color:#f9efe2}
+    main{max-width:720px;margin:-18px auto 0;position:relative;z-index:2;padding:0 14px 40px}.score{background:rgba(255,250,242,.96);backdrop-filter:blur(14px);border:1px solid rgba(33,25,20,.08);border-radius:24px;padding:18px;box-shadow:0 18px 50px rgba(46,31,20,.12);display:flex;justify-content:space-between;align-items:center}.score strong{font-size:30px;font-family:Georgia,serif}.bar{height:9px;background:#eadfce;border-radius:99px;overflow:hidden;margin-top:7px;width:min(52vw,350px)}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--terracotta),var(--gold));transition:.35s}.reset{border:0;background:#eee3d2;border-radius:99px;padding:10px 13px;font-weight:700;color:var(--ink)}
+    .intro{padding:26px 8px 8px}.intro h2{font-family:Georgia,serif;font-size:29px;margin:0 0 7px}.intro p{color:var(--muted);margin:0;line-height:1.45}
+    .grid{display:grid;gap:14px;margin-top:17px}.card{min-height:210px;border-radius:25px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:18px;color:white;box-shadow:0 12px 30px rgba(44,28,17,.13);background-size:cover;background-position:center}.card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,7,.03) 20%,rgba(18,10,7,.88) 100%)}.card > div{position:relative;z-index:1;width:100%}.tag{display:inline-flex;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);font-size:12px;font-weight:700}.card h3{font-family:Georgia,serif;font-size:27px;margin:9px 0 5px}.card p{margin:0 0 15px;color:#f7eee6;line-height:1.35}.complete{width:100%;border:0;border-radius:14px;padding:13px 14px;background:#fff7e8;color:#2a2019;font-weight:800;font-size:15px}.complete.done{background:#d7efcf;color:#23401f}.card:nth-child(1){background-image:url('https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=1100&q=86')}.card:nth-child(2){background-image:url('https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1100&q=86')}.card:nth-child(3){background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1100&q=86')}.card:nth-child(4){background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=86')}.card:nth-child(5){background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=86')}.card:nth-child(6){background-image:url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1100&q=86')}
+    .final{display:none;margin-top:18px;padding:27px 20px;border-radius:25px;background:#211914;color:white;text-align:center}.final.show{display:block}.final h2{font-family:Georgia,serif;font-size:31px;margin:0 0 8px}.final p{margin:0;color:#eadfce}
+    .tip{margin:20px 4px 0;padding:17px;border-left:4px solid var(--gold);background:#fff9ef;border-radius:8px 17px 17px 8px;color:#55483e;line-height:1.45}
+    @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:58px}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="hero-inner"><div class="eyebrow">Chiclana · aventura nocturna</div><h1>La misión de las velas</h1><p>Greta y Maria, esta noche el casco antiguo guarda seis pequeños secretos. Encontradlos antes de que se apague la última vela.</p></div></header>
+  <main>
+    <section class="score"><div><div>Retos completados</div><strong><span id="points">0</span>/6</strong><div class="bar"><div class="fill" id="fill"></div></div></div><button class="reset" id="reset">Reiniciar</button></section>
+    <section class="intro"><h2>Elegid vuestra misión</h2><p>No hace falta seguir un orden. Cuando la consigáis, pulsad el botón. Podéis ayudaros, pero cada hallazgo debe ser de verdad.</p></section>
+    <section class="grid" id="grid">
+      <article class="card"><div><span class="tag">RETO 01 · LUZ</span><h3>La calle dorada</h3><p>Encontrad el rincón donde las velas parezcan formar un río de luz.</p><button class="complete">Marcar como conseguido</button></div></article>
+      <article class="card"><div><span class="tag">RETO 02 · MÚSICA</span><h3>El sonido secreto</h3><p>Descubrid una actuación y decid qué instrumento o voz domina la plaza.</p><button class="complete">Marcar como conseguido</button></div></article>
+      <article class="card"><div><span class="tag">RETO 03 · HISTORIA</span><h3>Huellas fenicias</h3><p>Localizad una pista del pasado de Chiclana: una piedra, un cartel o el yacimiento.</p><button class="complete">Marcar como conseguido</button></div></article>
+      <article class="card"><div><span class="tag">RETO 04 · FOTO</span><h3>La foto de cuento</h3><p>Elegid juntas el encuadre más mágico. Deben aparecer luces y una calle antigua.</p><button class="complete">Marcar como conseguido</button></div></article>
+      <article class="card"><div><span class="tag">RETO 05 · ABUELOS</span><h3>Un recuerdo prestado</h3><p>Preguntad a los abuelos por una fiesta nocturna que recuerden de cuando eran pequeños.</p><button class="complete">Marcar como conseguido</button></div></article>
+      <article class="card"><div><span class="tag">RETO 06 · FINAL</span><h3>La vela solitaria</h3><p>Encontrad una vela apartada del resto y bautizadla con un nombre inventado.</p><button class="complete">Marcar como conseguido</button></div></article>
+    </section>
+    <section class="final" id="final"><h2>¡Misión cumplida!</h2><p>Greta y Maria ya forman parte de la leyenda de la Noche de las Velas.</p></section>
+    <div class="tip"><strong>Premio final:</strong> las exploradoras eligen juntas el helado, dulce o foto familiar que cierre la noche.</div>
+  </main>
+<script>
+  const buttons=[...document.querySelectorAll('.complete')];
+  const points=document.getElementById('points'), fill=document.getElementById('fill'), final=document.getElementById('final');
+  let state=JSON.parse(localStorage.getItem('velasRetos')||'[]');
+  function render(){buttons.forEach((b,i)=>{const done=!!state[i];b.classList.toggle('done',done);b.textContent=done?'✓ Conseguido':'Marcar como conseguido'});const n=state.filter(Boolean).length;points.textContent=n;fill.style.width=(n/6*100)+'%';final.classList.toggle('show',n===6);localStorage.setItem('velasRetos',JSON.stringify(state));}
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{state[i]=!state[i];render();if(state[i]&&navigator.vibrate)navigator.vibrate(40)}));
+  document.getElementById('reset').onclick=()=>{state=[];render()};render();
+</script>
+</body></html>
